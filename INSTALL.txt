@@ -1,0 +1,7 @@
+AeroKit 1.0.5 deployment correction
+Release label: 984CE03B
+
+Back up your website. Open the actual document root of your domain in the hosting File Manager. Extract this ZIP there, overwriting the matching files. Do NOT create a web or version folder. Both root and icons copies are included because the original archive contains both. Keep every other website file.
+Open https://YOUR-DOMAIN/index.html?ak_update=105 and then https://YOUR-DOMAIN/ai-beta.html?v=984ce03b. The dashboard and inspector must show the new release. If not, verify the document root, CDN cache and host rewrite rules.
+Merge CACHE-RULES.txt into the existing .htaccess in root and icons (replace the equivalent old block, preserve unrelated rules). Purge host/CDN cache if used.
+This patch fixes deployment layout and visible release labeling; it does not connect a production backend. Camera capture requires HTTPS and browser permission. Search and OCR require the separate private backend; visual recognition and limit evaluation are not implemented. No manuals included. Do not expose the local development backend publicly.

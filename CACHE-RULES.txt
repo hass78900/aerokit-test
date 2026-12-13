@@ -1,0 +1,9 @@
+# Easy Refueling: revalidate entry pages and release metadata, not static assets.
+# Merge this block into any existing .htaccess; do not remove hosting rules.
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|ai-beta\.html|AMM\.html|version\.json|manifest\.webmanifest|service-worker\.js)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>

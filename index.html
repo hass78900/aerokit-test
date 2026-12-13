@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071827"><meta name="app-version" content="984ce03b633c3a3a054afa7f22f1d6db4521cb08758eae55f91b257d0626b743"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon-aerokit.png"><title>Dashboard | AeroKit</title><style>#ak-home{display:block}
+#ak-home{width:min(100%,480px);margin:auto;padding:22px 18px 24px;color:#eff6ff;font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:90dvh;background:radial-gradient(ellipse at top right,#173c5a,transparent 45%),linear-gradient(160deg,#081b33,#071523)}
+#ak-home *{box-sizing:border-box} #ak-home h1{font-size:30px;margin:0;letter-spacing:-.8px} #ak-home h2{font-size:22px;margin:0 0 4px} #ak-home p{margin:0;color:#9fb9d5} .ak-brand{display:flex;gap:14px;align-items:center;padding-bottom:25px;border-bottom:1px solid #29425d;margin-bottom:25px}.ak-brand img{width:66px;height:66px;object-fit:contain}.ak-brand p{font-size:12px}.ak-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.ak-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-height:143px;padding:16px 13px;border:1px solid #294964;border-radius:17px;background:linear-gradient(145deg,#163650,#10283e);color:#fff;text-align:left;text-decoration:none;font:inherit;cursor:pointer}.ak-card strong{font-size:15px;line-height:1.25}.ak-card small{font-size:12px;color:#a6bed3}.ak-card svg{width:29px;height:29px;stroke:var(--ak-color,#53c7ff);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ak-card:active{background:#24465f}.ak-card:focus-visible,.ak-back:focus-visible{outline:2px solid #53c7ff;outline-offset:3px}.ak-note{font-size:11px!important;border-top:1px solid #29425d;padding-top:16px}.ak-back{display:block;margin:0 0 10px;padding:10px 14px;border:1px solid #365875;border-radius:10px;background:#142c45;color:#eaf5ff;font:600 14px system-ui;cursor:pointer}body.mcdu-screen-only .ak-back,body.nav-fullscreen .ak-back{display:none!important}.ak-panel{border:1px solid #294964;border-radius:16px;padding:18px;background:#122d49;margin:18px 0}.ak-panel p{margin:8px 0}.ak-panel a{color:#76cbff}.ak-panel[hidden],.ak-grid[hidden]{display:none!important}
+#ak-fault-query{width:100%;min-width:0;max-width:none;height:48px;border:1px solid #365875;border-radius:12px;background:#081b33;color:#fff;font:16px system-ui;padding:0 12px;box-shadow:none}#ak-results{margin-top:14px;color:#9fb9d5;font-size:14px;line-height:1.55}.ak-result{padding:14px;margin:10px 0;border:1px solid #294964;border-radius:12px;background:#10283e;overflow-wrap:anywhere}.ak-result summary{cursor:pointer;color:#eaf5ff;font-weight:600}.ak-result img{width:100%;height:auto;margin-top:14px}.ak-result h3,.ak-result h4{color:#eaf5ff;margin:8px 0}.ak-result p{white-space:pre-wrap}
+html{color-scheme:dark;background:#071523}body{margin:0;background:radial-gradient(ellipse at top right,#173c5a,transparent 55%),#071523;color:#eff6ff;font:15px system-ui;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#ak-home{min-height:85vh;background:none}a.ak-back{display:inline-block;text-decoration:none}.ak-result a{color:#eaf5ff;text-decoration:none;display:block}.ak-result img{max-width:100%;height:auto}.ak-result p{margin:10px 0!important} .ak-result a:focus-visible{outline:2px solid #53c7ff} .ak-brand img{width:66px;height:66px}
+/* Responsive viewport and consistent safe-area layout */
+html { box-sizing:border-box; min-height:100%; background:#071523; }
+body.ak-home { box-sizing:border-box; width:100%; min-height:100vh; min-height:100dvh; margin:0; padding:0; background:radial-gradient(ellipse at top right,#173c5a 0%,#071523 65%); background-repeat:no-repeat; }
+#ak-home { box-sizing:border-box; width:100%; max-width:480px; min-height:100vh; min-height:100dvh; margin:0 auto; padding:calc(22px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px)); background:none; }
+.ak-brand { min-width:0; } .ak-brand img { flex:0 0 56px; width:56px; height:56px; } .ak-brand > div { min-width:0; } .ak-brand h1 { overflow-wrap:anywhere; }
+.ak-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .ak-card { min-width:0; min-height:136px; height:auto; overflow-wrap:anywhere; } .ak-card strong,.ak-card small { max-width:100%; }
+@media(max-width:375px){ #ak-home { padding-left:max(12px,env(safe-area-inset-left,0px)); padding-right:max(12px,env(safe-area-inset-right,0px)); } .ak-grid{gap:9px;} .ak-card{padding:13px 10px;min-height:130px;} .ak-card strong{font-size:14px;} }
+</style><style id="er-welcome-style">
+#er-welcome{display:none;position:fixed;inset:0;z-index:2147483646;align-items:center;justify-content:center;flex-direction:column;gap:clamp(19px,5vh,36px);background:radial-gradient(ellipse at 50% 35%,#102d48 0%,#071827 48%,#05070a 100%);color:#fff;pointer-events:auto;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;box-sizing:border-box;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom);}
+#er-welcome.er-play{display:flex;animation:er-welcome-out 3500ms ease-in-out both;}
+#er-welcome .er-brand{display:flex;flex-direction:column;align-items:center;gap:10px;animation:er-logo-in 650ms cubic-bezier(.22,.7,.26,1) both;}
+#er-welcome .er-logo{display:block;width:clamp(108px,35vw,148px);height:auto;flex:none;overflow:visible;}
+#er-welcome .er-brand-name{color:#eaf5ff;font-size:clamp(15px,4vw,19px);font-weight:600;letter-spacing:.065em;line-height:1.3;}
+#er-welcome .er-greeting{display:block;width:min(67vw,264px);height:auto;overflow:visible;flex:none;}
+#er-welcome .er-ink{fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:er-ink-write var(--duration) linear var(--delay) both;}
+#er-welcome .er-dot{fill:#fff;opacity:0;animation:er-dot-in 130ms ease-out 1940ms both;}
+@keyframes er-logo-in{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes er-ink-write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes er-dot-in{from{opacity:0}to{opacity:1}}
+@keyframes er-welcome-out{0%,81%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#er-welcome.er-play{animation:er-welcome-out 180ms linear both}#er-welcome .er-brand,#er-welcome .er-ink,#er-welcome .er-dot{animation:none}#er-welcome .er-ink{stroke-dashoffset:0}#er-welcome .er-dot{opacity:1}}
+</style><style id="ak-manual-update-style">
+.ak-update-area{text-align:center;margin:12px 0 0;}
+#ak-update{display:inline-block;border:0;background:transparent;color:#9fb9d5;font:500 11px/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:12px 14px;min-height:44px;cursor:pointer;}
+#ak-update:disabled{opacity:.65;cursor:wait;}
+#ak-update-status{font:11px/1.4 system-ui,sans-serif;color:#9fb9d5;margin:0;}
+#ak-update:focus-visible{outline:2px solid #53c7ff;border-radius:5px;}
+</style><style id="ak-install-style">#ak-install[hidden]{display:none!important}#ak-install{position:fixed;inset:0;z-index:2147483645;background:#020b14b8;display:grid;place-items:center;padding:20px;box-sizing:border-box}#ak-install-box{box-sizing:border-box;width:min(100%,340px);max-height:85dvh;overflow:auto;border:1px solid #365875;border-radius:20px;background:linear-gradient(145deg,#163650,#10283e);padding:22px;color:#eff6ff;text-align:center;font:14px/1.5 system-ui;box-shadow:0 12px 40px #0008}#ak-install-box img{width:64px;height:64px;border-radius:14px}#ak-install-box h2{font-size:20px;margin:12px 0 8px}#ak-install-box p{color:#b8cee2}#ak-install-actions{display:flex;gap:10px;margin-top:18px}#ak-install-actions button{flex:1;min-height:44px;border:1px solid #365875;border-radius:10px;background:#142c45;color:#eff6ff;font:600 14px system-ui}#ak-install-yes{background:#176ba0!important}#ak-install-help{font-size:13px;text-align:left}</style></head><body class="ak-home"><main id="ak-home"><header class="ak-brand"><img src="/icons/aerokit-logo.png" alt=""><div><h1>AeroKit</h1><p>Aircraft Maintenance &amp; Tools</p></div></header><h2>Dashboard</h2><p style="color:#57dbb2;font-weight:700">AeroKit AI Inspector · 1.0.5</p><p>Select a category to get started.</p><div id="ak-grid" class="ak-grid"><a class="ak-card" style="--ak-color:#53c7ff" href="/fuel.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="12" height="18" rx="2"/><path d="M3 10h12M15 12h2a2 2 0 0 1 2 2v4a2 2 0 0 0 4 0v-9l-4-4"/></svg><strong>Fuel Calculator</strong><small>Fuel calculations</small></a><a class="ak-card" style="--ak-color:#ffb65e" href="/fault-reset.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8"/></svg><strong>A320F Fault Reset</strong><small>Search fault database</small></a><a class="ak-card" style="--ak-color:#57dbb2" href="/AMM.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2Z"/></svg><strong>AMM</strong><small>Maintenance reference</small></a><a class="ak-card" style="--ak-color:#f7d36b" href="/tips.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0l-1 2H9Z"/></svg><strong>Tips</strong><small>Aircraft system overviews</small></a><a class="ak-card" style="--ak-color:#a6b2ff" href="/tools/index.php"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4 4-4a6 6 0 0 1-8 8l-8 8-4-4 8-8a6 6 0 0 1 8-8Z"/></svg><strong>Tools</strong><small>Maintenance utilities</small></a><a class="ak-card" style="--ak-color:#50d9dd" href="/unit-converter.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M16 3l4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg><strong>Unit Converter</strong><small>Engineering &amp; aviation units</small></a><a class="ak-card" style="--ak-color:#57dbb2" href="/ai-beta.html?v=984ce03b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M3 12h18"/><circle cx="12" cy="12" r="4"/></svg><strong>AI Inspector</strong><small>A320 Family</small></a><a class="ak-card" style="--ak-color:#99bbdb" href="/about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg><strong>About</strong><small>App information</small></a></div><p class="ak-note">Reference and testing only. Verify against current approved aircraft documentation before operational use.</p><div class="ak-update-area"><button type="button" id="ak-update">Check for Update</button><p id="ak-update-status" role="status" aria-live="polite"></p></div><div id="appReleaseLabel" aria-label="Website version" style="text-align:center;color:#91a0af;font:400 10px/1.3 system-ui,sans-serif;margin:3px 0 8px;"></div></main><div id="er-welcome" aria-hidden="true">
+  <div class="er-brand">
+    <img class="er-logo" src="/icons/aerokit-logo.png" alt="AeroKit">
+    <div class="er-brand-name">AeroKit</div>
+  </div>
+  <!-- Hand-lettered centerline strokes, based on the supplied welcome animation. -->
+  <svg class="er-greeting" viewBox="45 132 530 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مرحبًا" lang="ar">
+    <path class="er-ink" pathLength="1" style="--duration:430ms;--delay:140ms" d="M515 260 C535 260 548 244 541 222 C534 201 513 192 495 203 C477 214 474 235 487 249 C494 257 505 260 515 260"/>
+    <path class="er-ink" pathLength="1" style="--duration:440ms;--delay:570ms" d="M515 260 C488 272 452 269 433 254 C419 243 410 224 405 208 C420 245 423 270 400 289 C387 299 371 302 356 302"/>
+    <path class="er-ink" pathLength="1" style="--duration:340ms;--delay:1010ms" d="M348 252 C328 255 313 246 296 232 C278 217 256 214 243 226 C228 240 228 261 238 289"/>
+    <path class="er-ink" pathLength="1" style="--duration:590ms;--delay:1350ms" d="M348 252 C319 253 298 263 274 273 C248 283 225 284 208 276 C187 266 178 249 174 231 C177 253 174 272 153 282 C126 296 108 284 98 264 C86 239 84 193 80 156"/>
+    <circle class="er-dot" cx="153" cy="322" r="8"/>
+    <path class="er-ink" pathLength="1" style="--duration:140ms;--delay:2070ms" d="M181 160 Q157 168 134 176"/>
+    <path class="er-ink" pathLength="1" style="--duration:140ms;--delay:2210ms" d="M185 182 Q160 190 141 198"/>
+  </svg>
+</div>
+<script id="er-welcome-init">
+(function(){
+  var el=document.getElementById('er-welcome');
+  if(!el)return;
+  var skip=location.search.includes("from=section");
+  try{
+    var nav=performance.getEntriesByType('navigation')[0];
+    skip=skip||!!(nav && nav.type==='back_forward');
+    if(!nav && performance.navigation)skip=performance.navigation.type===2;
+    if(document.referrer){
+      var previous=new URL(document.referrer), current=new URL(location.href);
+      if(previous.origin===current.origin && /(?:^|\/)(?:(?:AMM|fuel|fault-reset|tips|about|chapter)\.html|tools(?:\/|$))/i.test(previous.pathname))skip=true;
+    }
+    // The existing update checker sets this key before replacing the page.
+    var url=new URL(location.href);
+    var version=document.querySelector('meta[name="app-version"]').content;
+    if(url.searchParams.get('v')===version){
+      var attempt=Number(sessionStorage.getItem('easyRefuelingUpdateAttempt:'+version)||0);
+      if(attempt && Date.now()-attempt<120000)skip=true;
+    }
+  }catch(e){}
+  function remove(){if(el.parentNode)el.parentNode.removeChild(el);}
+  if(skip){remove();return;}
+  el.addEventListener('animationend',function(e){if(e.target===el&&e.animationName==='er-welcome-out')remove();});
+  el.classList.add('er-play');
+  setTimeout(remove,3900);
+  window.addEventListener('pagehide',remove,{once:true});
+})();
+</script><script id="remove-legacy-game-cache">
+/* Remove the legacy cache-first service worker that could restore an old GAME screen. */
+(function () {
+  var CLEANUP_KEY = "legacy-game-cache-cleanup-20261128001900";
+  if (sessionStorage.getItem(CLEANUP_KEY)) return;
+  sessionStorage.setItem(CLEANUP_KEY, "1");
+
+  Promise.resolve()
+    .then(function () {
+      if (!("caches" in window)) return;
+      return caches.keys().then(function (names) {
+        return Promise.all(names.map(function (name) { return caches.delete(name); }));
+      });
+    })
+    .then(function () {
+      if (!("serviceWorker" in navigator)) return;
+      return navigator.serviceWorker.getRegistrations().then(function (registrations) {
+        return Promise.all(registrations.map(function (registration) {
+          return registration.unregister().catch(function () {});
+        }));
+      });
+    })
+    .catch(function () {});
+})();
+</script><script id="ak-manual-update-script">
+(function(){
+  const button=document.getElementById('ak-update');
+  const status=document.getElementById('ak-update-status');
+  button.addEventListener('click',async function(){
+    button.disabled=true;
+    status.textContent='Checking for update…';
+    try{
+      const target=new URL('./index.html',location.href);
+      target.searchParams.set('ak_update',String(Date.now()));
+      // Confirm connectivity before deleting cached website assets.
+      const response=await fetch(target.href,{cache:'no-store',credentials:'same-origin'});
+      if(!response.ok) throw new Error('Network response');
+      if('serviceWorker' in navigator){
+        const registrations=await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.filter(r=>target.href.startsWith(r.scope)).map(r=>r.unregister()));
+      }
+      if('caches' in window){
+        const names=await caches.keys();
+        await Promise.all(names.map(name=>caches.delete(name)));
+      }
+      status.textContent='Reloading latest website…';
+      location.replace(target.href);
+    }catch(error){
+      status.textContent='Unable to refresh. Check your connection and try again.';
+      button.disabled=false;
+    }
+  });
+})();
+</script><script id="ak-release-label">(function(){const v=document.querySelector('meta[name="app-version"]').content;const label=document.getElementById('appReleaseLabel');label.textContent='Version '+v.slice(0,8).toUpperCase();label.title=v;})();</script><div id="ak-install" hidden><section id="ak-install-box" role="dialog" aria-modal="true" aria-labelledby="ak-install-title"><img src="/icons/apple-touch-icon-aerokit.png" alt=""><h2 id="ak-install-title">Install AeroKit</h2><p>Add AeroKit to your home screen for quick and easy access.</p><p id="ak-install-help" hidden>Open your browser menu (⋮), then choose <strong>Install app</strong> or <strong>Add to Home screen</strong> and confirm. If these options are unavailable, open this website in Chrome.</p><div id="ak-install-actions"><button type="button" id="ak-install-no">Not Now</button><button type="button" id="ak-install-yes">Install</button></div></section></div><script id="ak-install-script">(function(){
+const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/i.test(ua)||navigator.userAgentData?.platform==='Android';if(!android&&!ios)return;
+// Only offer on iOS in Safari, not the native WKWebView or installed web app.
+if(ios&&(!/Safari\//i.test(ua)||!/Version\//i.test(ua)||/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua)))return;
+const key=ios?'aerokit-ios-install-offer-seen-v1':'aerokit-install-offer-seen-v1', panel=document.getElementById('ak-install'), yes=document.getElementById('ak-install-yes'), no=document.getElementById('ak-install-no'), help=document.getElementById('ak-install-help');
+let promptEvent=null, seen=false;
+if(ios){help.innerHTML='In Safari, tap <strong>Share</strong> (the square with an upward arrow), choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>. If available, enable Open as Web App.';yes.textContent='How to Install';}
+function installed(){return ['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true||document.referrer.startsWith('android-app://');}
+try{seen=localStorage.getItem(key)==='1';}catch(e){}
+function remember(){seen=true;try{localStorage.setItem(key,'1');}catch(e){}}
+function close(){panel.hidden=true;remember();}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;});
+window.addEventListener('appinstalled',close);
+no.addEventListener('click',close);
+yes.addEventListener('click',async()=>{if(!promptEvent){help.hidden=false;yes.hidden=true;no.textContent='Close';return;}const event=promptEvent;promptEvent=null;try{await event.prompt();const choice=await event.userChoice;if(choice.outcome==='accepted'){close();return;}close();}catch(e){help.hidden=false;yes.hidden=true;no.textContent='Close';}});
+function offer(){if(seen||installed())return;if(document.getElementById('er-welcome')){setTimeout(offer,200);return;}panel.hidden=false;remember();no.focus();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(offer,400));else setTimeout(offer,400);
+})();</script></body></html>
